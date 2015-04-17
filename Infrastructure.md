@@ -10,6 +10,8 @@ Plumage is made of four parts, which interoperate as web services:
 ## Networking and hosts
 Don't forget to read [Web Polygraph's own documentation](http://www.web-polygraph.org/docs/userman/simple.html). At the end of the day, it's doing all the real testing. Plumage just helps you organize it.
 
+> **Important:** This is a testing tool which can generate heavy traffic. Keep behind your firewall.
+
 You *can* put all of the components on a single machine and call it a day, but at the very least you should put the Client and Server on different machines, so they are under independent load. Here's an example real-world setup:
 ```
                 +-------------+                   }  This  can  be a
