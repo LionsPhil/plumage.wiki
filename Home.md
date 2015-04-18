@@ -1,12 +1,10 @@
-Welcome to the Plumage wiki!
-
 ## Getting started
 - [Setting up your test infrastructure](Infrastructure)
-- Building and installing Plumage
-- Writing your first configuration
-- Running your first test
+- [Building and installing Plumage](Installing)
+- [Writing your first configuration](Configurations)
+- [Running your first test](Runs)
 
 ## Advanced topics
-- Writing configurations for any Client/Server pair
-- Writing configurations for multiple processes
-- Archiving your test data
+- [Writing configurations for any Client/Server pair](Host parameters)
+- [Writing configurations for multiple processes](Multiprocess)
+- [Archiving your test data](Archival)
