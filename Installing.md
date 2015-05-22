@@ -13,11 +13,18 @@ Plumage has some Debian packaging metadata which can make installing and updatin
 - Run `sbuild`
 - Some scrolling text later, you should have a set of `.deb` files in the directory *above*. Copy the appropriate ones to each machine depending on its role(s).
 - Install the packages as normal with `dpkg -i`. Note that `plumage-client-highperf` is architecture-specific, although optional (see below).
+- Run `sudo apt-get install -f` if dpkg complains about unmet dependencies to install them and finish the job.
+- Edit `/etc/default/plumage-{role}` to taste. The defaults should be OK.
+- Edit `/etc/plumage/*.json` for your setup. You will likely want to adjust hostnames so they can find each-other, and the agent IPs (see below).
+- If you made changes to the above, run `/etc/init.d/plumage-{role} force-reload` for the appropriate roles.
 
 ### plumage-client-highperf
 >**TODO:** Document
 
-### Host parameter settings
+### Setting host parameters
+>**TODO:** Document
+
+### Agent IP address generation
 >**TODO:** Document
 
 ## Legacy non-package-managed method
