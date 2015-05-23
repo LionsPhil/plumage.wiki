@@ -19,13 +19,22 @@ Plumage has some Debian packaging metadata which can make installing and updatin
 - If you made changes to the above, run `/etc/init.d/plumage-{role} force-reload` for the appropriate roles.
 
 ### plumage-client-highperf
->**TODO:** Document
+The `plumage-client-highperf` package installs a setuid root binary that passes through to the Plumage Client subprocess for managing Polygraph itself after raising the limit on the number of open filehandles for the process. This is necessary for high-load Polygraph testing.
+
+If you want to avoid setuid root binaries, you can not install this package, and edit `/etc/plumage/client.json` to set the path to `plumage_run` *without* the `_suid` suffix.
 
 ### Setting host parameters
 >**TODO:** Document
 
 ### Agent IP address generation
 >**TODO:** Document
+
+### Security considerations
+Plumage is designed for internal test networks, where access control is handled by firewalling, and those with it (the testing team of an organization) are trusted. Never expose Plumage to the wider Internet. This applies to all components of it, since they communicate via a web service API.
+
+Plumage allows unfettered control of Polygraph, a (potentially) network-saturating traffic generator. While it runs as a restricted user, PGL allows [shelling out to run commands](http://www.web-polygraph.org/docs/reference/pgl/calls.html). So by design Plumage offers remote code execution.
+
+The SUID wrapper, on the other hand, is very restricted and [small enough to be easily audited](https://github.com/LionsPhil/plumage/blob/master/highperf/plumage_run_suid.c).
 
 ## Legacy non-package-managed method
 > This is **not recommended** since it makes upgrading and removing Plumage harder.
