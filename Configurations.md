@@ -6,10 +6,9 @@ Plumage isn't a graphical editor for Polygraph configurations. If you're going t
 Polygraph configurations handled by Plumage are [Template::Toolkit](http://www.template-toolkit.org/docs/manual/Syntax.html) templates which are processed down to standard PGL files. Therefore if you write a configuration for plain Polygraph, so long as you avoid Template::Toolkit syntax (`[%` and `%]`), it should work through Plumage as-is. However, it is far more useful to use template variables that runs can vary, and if you have multiple hardware setups, that hosts can vary.
 
 ## A simple configuration
-Go to the Plumage UI, and click "add configuration". Give it a name, and paste in a Polygraph configuration.
-> **TODO:** Put a suitable simple configuration in examples/ and link to it here
+Go to the Plumage UI, and click "add configuration". Give it a name, and paste in a Polygraph configuration. To get you started, [there is a simple one in the `example` folder](/LionsPhil/plumage/blob/master/example/configurations/simple.txt). Read the comments and adjust as necessary.
 
-We need to tell Plumage which variables it needs to allow runs to provide to the template. In the parameters table, add `robots` and `proxy_ip`. Provide some default values if you want. You can use the configuration's comment field to document any non-obvious parameters or prequisites of the configuration, e.g. that the proxy has to be configured in particular way to let the traffic through.
+We need to tell Plumage which variables it needs to allow runs to provide to the template. In the parameters table, add `proxy_ip` and `proxy_port`. Provide some default values if you want. You can use the configuration's comment field to document any non-obvious parameters or prequisites of the configuration, e.g. that the proxy has to be configured in particular way to let the traffic through.
 
 Save it, and [continue to running the configuration](Runs).
 
