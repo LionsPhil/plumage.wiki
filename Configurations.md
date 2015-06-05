@@ -10,7 +10,9 @@ Go to the Plumage UI, and click "add configuration". Give it a name, and paste i
 
 We need to tell Plumage which variables it needs to allow runs to provide to the template. In the parameters table, add `proxy_ip` and `proxy_port`. Provide some default values if you want. You can use the configuration's comment field to document any non-obvious parameters or prequisites of the configuration, e.g. that the proxy has to be configured in particular way to let the traffic through.
 
-Save it, and [continue to running the configuration](Runs).
+(In the current, early version of Plumage you need to add one parameter, save, and then edit the configuration again to get another parameter row.)
+
+>**Next:** [Running the configuration](Runs).
 
 ## Advanced configurations
 - You can write configurations which will work on any of several different client/server pairs by using [host parameters](Host parameters)
