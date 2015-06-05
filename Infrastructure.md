@@ -28,7 +28,7 @@ You *can* put all of the components on a single machine and call it a day, but a
 | Client |    | Proxy under test |    | Server |  }
 +--------+    +------------------+    +--------+  }
 ```
-If you are using Polygraph configurations with hostnames instead of IP addresses for servers, you may want to add a DNS server within the bottom section, possibly sharing a machine with the Server.
+If you are using Polygraph configurations with hostnames instead of IP addresses for servers, you may want to [add a DNS server](Infrastructure (DNS)) within the bottom section, possibly sharing a machine with the Server.
 
 The important features of a setup like this are:
 - The UI, Master, Clients, and Servers can all communicate with each-other.
