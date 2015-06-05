@@ -37,3 +37,5 @@ The important features of a setup like this are:
 - Neither the UI nor Master are performance-critical (nor is their link to the Client and Server). For the most part the traffic between them are small, infrequent web requests, and they will tolerate a second or two of latency without ill effect.
 
 The Plumage machines should all be running Linux. You'll have an easier time with Debian or Ubuntu since that's what it has been developed on. (BSD *might* work, but expect to need to do at least some tweaking.) Only the Clients and Servers will be running Polygraph if you want to try to tune them further. The proxy is up to you.
+
+>**Next:** [Build and install Plumage](Installing)
