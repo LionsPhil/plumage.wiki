@@ -34,7 +34,9 @@ iface em1 inet static
     address 10.80.2.1
     # usual netmask, network, broadcast, gateway, dns-* options
     # Make a a whole bunch of aliases
-    post-up for octet in `seq 2 65`; do ip address add 10.80.2.$octet/24 dev em1; done
+    # In this example setup, we are using .2 for a DNS server,
+    # and would give Plumage a range of 64 from 3 to 66.
+    post-up for octet in `seq 2 66`; do ip address add 10.80.2.$octet/24 dev em1; done
 ```
 
 ### Setting host parameters
