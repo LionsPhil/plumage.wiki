@@ -23,11 +23,24 @@ The `plumage-client-highperf` package installs a setuid root binary that passes 
 
 If you want to avoid setuid root binaries, you can not install this package, and edit `/etc/plumage/client.json` to set the path to `plumage_run` *without* the `_suid` suffix.
 
-### Setting host parameters
->**TODO:** Document
-
 ### Agent IP address generation
->**TODO:** Document
+Plumage needs to know which IP addresses to tell Polygraph to use. At the moment, this is a little too hardcoded to be a range of IPv4 addresses within a /24 subnet. Clients and Servers need to know a `agent_prefix` of the first three octets of the addresses, and a `agent_octet_min` and `agent_octet_max` that define the range of the last octet. Plumage will automatically distribute Polygraph processes across these addresses as needed to use the available processors in the host. (It is currently not possible to override this automatic detection, but Plumage is smart enough to not spawn more processes than there are addresses, so you can clamp it indirectly by reducing the address range.)
+
+For a Debian or Ubuntu server, the easiest thing to do on your client and server boxes is edit the networking configuration, `/etc/network/interfaces` to create a range of alias addresses for testing:
+```
+auto em1 # the interface you are using
+iface em1 inet static
+    # The machine's "normal" address, for the web service to use
+    address 10.80.2.1
+    # usual netmask, network, broadcast, gateway, dns-* options
+    # Make a a whole bunch of aliases
+    post-up for octet in `seq 2 65`; do ip address add 10.80.2.$octet/24 dev em1; done
+```
+
+### Setting host parameters
+Your Polygraph configurations will need to know which addresses to bind to/send traffic to/from, and this is the role of [host parameters](Host parameters). While you could hard-code this for simple setups, it's a lot more flexible to have each Client/Server pair offer parameters to the configuration template.
+
+Host parameters are set in `client.json`, as a `host_parameters` hash which is passed through as-is to the templating engine.
 
 ### Security considerations
 Plumage is designed for internal test networks, where access control is handled by firewalling, and those with it (the testing team of an organization) are trusted. Never expose Plumage to the wider Internet. This applies to all components of it, since they communicate via a web service API.
@@ -35,6 +48,8 @@ Plumage is designed for internal test networks, where access control is handled 
 Plumage allows unfettered control of Polygraph, a (potentially) network-saturating traffic generator. While it runs as a restricted user, PGL allows [shelling out to run commands](http://www.web-polygraph.org/docs/reference/pgl/calls.html). So by design Plumage offers remote code execution.
 
 The SUID wrapper, on the other hand, is very restricted and [small enough to be easily audited](https://github.com/LionsPhil/plumage/blob/master/highperf/plumage_run_suid.c).
+
+>**Next:** [Write and test a configuration](Configurations)
 
 ## Legacy non-package-managed method
 > This is **not recommended** since it makes upgrading and removing Plumage harder.
