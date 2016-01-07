@@ -5,8 +5,8 @@ Plumage has some Debian packaging metadata which can make installing and updatin
 - If you don't have one already, [set up an sbuild environment](https://wiki.debian.org/sbuild) for your target distribution.
   - For Ubuntu Trusty, add the `universe` repository to your build chroot, since some of the dependencies live there:
     - `sudo schroot -c source:trusty-amd64-sbuild -u root`
-    - `echo 'deb http://gb.archive.ubuntu.com/ubuntu/ trusty universe' > /etc/apt/sources.list`
-    - `echo 'deb-src http://gb.archive.ubuntu.com/ubuntu/ trusty universe' > /etc/apt/sources.list`
+    - `echo 'deb http://gb.archive.ubuntu.com/ubuntu/ trusty universe' >> /etc/apt/sources.list`
+    - `echo 'deb-src http://gb.archive.ubuntu.com/ubuntu/ trusty universe' >> /etc/apt/sources.list`
     - `logout`
 - Unpack a Plumage distribution tarball, or clone the git repository (preferably at a release tag).
 - Within the Plumage source, `ln -s packaging/debian` to set up for building as a Debian package
